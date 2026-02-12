@@ -5,7 +5,7 @@ export const environment = {
     auth: {
       clientId: '882eb0be-9b7a-461c-9bea-93d50dfb1f07',
       authority: 'https://login.microsoftonline.com/aaa0edf7-57d3-4da4-ad26-b838ca9c8887',
-      redirectUri: '',
+      redirectUri: window.location.origin + window.location.pathname,
     },
   },
   dataverse: {

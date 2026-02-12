@@ -25,7 +25,9 @@
       "Bash(powershell.exe:*)",
       "Bash(npx ng build:*)",
       "Bash(az:*)",
-      "Bash(swa deploy:*)"
+      "Bash(swa deploy:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:hajekj.net)"
     ]
   }
 }

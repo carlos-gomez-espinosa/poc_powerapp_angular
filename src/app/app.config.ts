@@ -1,5 +1,5 @@
 import { ApplicationConfig, APP_INITIALIZER, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withHashLocation } from '@angular/router';
 import {
   provideHttpClient,
   withInterceptorsFromDi,
@@ -26,6 +26,7 @@ import {
 } from './core/auth/msal.config';
 import { dataverseHeadersInterceptor } from './core/interceptors/dataverse-headers.interceptor';
 import { routes } from './app.routes';
+import { environment } from '../environments/environment';
 
 const ErreaPreset = definePreset(Aura, {
   semantic: {
@@ -78,7 +79,7 @@ const ErreaPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, ...(environment.webResource ? [withHashLocation()] : [])),
     provideHttpClient(
       withInterceptorsFromDi(),
       withInterceptors([dataverseHeadersInterceptor])
@@ -115,7 +116,20 @@ export const appConfig: ApplicationConfig = {
     },
     {
       provide: APP_INITIALIZER,
-      useFactory: (msalInstance: IPublicClientApplication) => () => msalInstance.initialize(),
+      useFactory: (msalInstance: IPublicClientApplication) => async () => {
+        await msalInstance.initialize();
+        // Process any pending redirect (auth code in hash) BEFORE the router starts
+        const redirectResult = await msalInstance.handleRedirectPromise({ navigateToLoginRequestUrl: false }).catch(() => null);
+        if (redirectResult?.account) {
+          msalInstance.setActiveAccount(redirectResult.account);
+          return;
+        }
+        // Check for existing cached accounts
+        const accounts = msalInstance.getAllAccounts();
+        if (accounts.length > 0) {
+          msalInstance.setActiveAccount(accounts[0]);
+        }
+      },
       deps: [MSAL_INSTANCE],
       multi: true,
     },

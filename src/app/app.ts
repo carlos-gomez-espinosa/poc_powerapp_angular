@@ -11,6 +11,8 @@ export class App implements OnInit {
   private readonly msalService = inject(MsalService);
 
   ngOnInit(): void {
-    this.msalService.handleRedirectObservable().subscribe();
+    this.msalService.handleRedirectObservable().subscribe({
+      error: () => {}, // no-op: expected in webResource mode (no redirect to process)
+    });
   }
 }

@@ -74,7 +74,7 @@
                 }
               ],
               "outputHashing": "none",
-              "baseHref": "/",
+              "baseHref": "./",
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",

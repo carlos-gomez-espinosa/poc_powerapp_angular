@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  webResource: false,
   msalConfig: {
     auth: {
       clientId: '882eb0be-9b7a-461c-9bea-93d50dfb1f07',
