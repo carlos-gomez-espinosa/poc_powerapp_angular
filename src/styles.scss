@@ -1,0 +1,214 @@
+@import 'primeicons/primeicons.css';
+
+@layer primeng {
+  /* PrimeNG styles imported via theme provider */
+}
+
+/* ── Brand tokens ── */
+:root {
+  --errea-blue: #0500FF;
+  --errea-blue-light: #3d3aff;
+  --errea-blue-muted: #e8e7ff;
+  --errea-raspberry: #E63462;
+  --errea-raspberry-light: #ff5a85;
+  --errea-raspberry-muted: #fce8ee;
+  --errea-text: #363737;
+  --errea-text-secondary: #6b7280;
+  --errea-bg: #fafbfd;
+  --errea-surface: #ffffff;
+  --errea-border: #e5e7eb;
+  --errea-border-light: #f0f1f3;
+  --errea-shadow-sm: 0 1px 3px rgba(5, 0, 255, 0.04), 0 1px 2px rgba(0,0,0,0.04);
+  --errea-shadow-md: 0 4px 20px rgba(5, 0, 255, 0.06), 0 2px 8px rgba(0,0,0,0.04);
+  --errea-shadow-lg: 0 12px 40px rgba(5, 0, 255, 0.08), 0 4px 12px rgba(0,0,0,0.04);
+  --errea-radius: 12px;
+  --errea-radius-sm: 8px;
+  --errea-radius-lg: 16px;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  color: var(--errea-text);
+  background: var(--errea-bg);
+  line-height: 1.6;
+}
+
+/* ── PrimeNG global overrides ── */
+
+/* Table */
+.p-datatable {
+  border-radius: var(--errea-radius) !important;
+  overflow: hidden;
+  box-shadow: var(--errea-shadow-sm);
+  border: 1px solid var(--errea-border-light);
+}
+.p-datatable .p-datatable-header {
+  background: var(--errea-surface) !important;
+  border: none !important;
+}
+.p-datatable .p-datatable-thead > tr > th {
+  background: var(--errea-surface) !important;
+  color: var(--errea-text-secondary) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  padding: 1rem 1.25rem !important;
+  border-color: var(--errea-border-light) !important;
+}
+.p-datatable .p-datatable-tbody > tr {
+  transition: all 0.15s ease;
+}
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.875rem 1.25rem !important;
+  border-color: var(--errea-border-light) !important;
+  font-size: 0.9rem;
+}
+.p-datatable .p-datatable-tbody > tr:hover {
+  background: var(--errea-blue-muted) !important;
+}
+.p-datatable .p-datatable-tbody > tr.p-datatable-row-selected {
+  background: var(--errea-blue-muted) !important;
+  color: var(--errea-text) !important;
+}
+.p-paginator {
+  border: none !important;
+  padding: 0.75rem 1.25rem !important;
+  background: var(--errea-surface) !important;
+}
+
+/* Toolbar */
+.p-toolbar {
+  background: var(--errea-surface) !important;
+  border: 1px solid var(--errea-border-light) !important;
+  border-radius: var(--errea-radius) !important;
+  padding: 0.875rem 1.25rem !important;
+  box-shadow: var(--errea-shadow-sm);
+}
+
+/* Dialog */
+.p-dialog {
+  border-radius: var(--errea-radius-lg) !important;
+  box-shadow: var(--errea-shadow-lg) !important;
+  border: none !important;
+  overflow: hidden;
+}
+.p-dialog .p-dialog-header {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  padding: 1.5rem 1.75rem 1rem !important;
+  background: var(--errea-surface) !important;
+  border-bottom: 1px solid var(--errea-border-light) !important;
+}
+.p-dialog .p-dialog-content {
+  padding: 1.5rem 1.75rem !important;
+  background: var(--errea-surface) !important;
+}
+.p-dialog-mask {
+  backdrop-filter: blur(4px) !important;
+}
+
+/* Buttons */
+.p-button {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  border-radius: var(--errea-radius-sm) !important;
+  transition: all 0.2s ease !important;
+}
+.p-button:not(.p-button-text):not(.p-button-outlined):not(.p-button-link):hover {
+  transform: translateY(-1px);
+  box-shadow: var(--errea-shadow-md);
+}
+
+/* Inputs */
+.p-inputtext {
+  border-radius: var(--errea-radius-sm) !important;
+  border-color: var(--errea-border) !important;
+  font-family: var(--font-body) !important;
+  padding: 0.625rem 0.875rem !important;
+  transition: all 0.2s ease !important;
+}
+.p-inputtext:focus {
+  border-color: var(--errea-blue) !important;
+  box-shadow: 0 0 0 3px var(--errea-blue-muted) !important;
+}
+
+/* Tags */
+.p-tag {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  font-size: 0.75rem !important;
+  border-radius: 999px !important;
+  padding: 0.25rem 0.75rem !important;
+}
+
+/* Toast */
+.p-toast-message {
+  border-radius: var(--errea-radius) !important;
+  box-shadow: var(--errea-shadow-lg) !important;
+}
+
+/* ConfirmDialog */
+.p-confirmdialog {
+  border-radius: var(--errea-radius-lg) !important;
+}
+
+/* Avatar */
+.p-avatar {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+}
+
+/* Menubar */
+.p-menubar {
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.p-menubar .p-menuitem-link {
+  font-family: var(--font-display) !important;
+  font-weight: 500 !important;
+  border-radius: var(--errea-radius-sm) !important;
+}
+
+/* ProgressBar */
+.p-progressbar {
+  border-radius: 0 !important;
+  height: 3px !important;
+}
+
+/* ── Utility classes ── */
+.errea-card {
+  background: var(--errea-surface);
+  border: 1px solid var(--errea-border-light);
+  border-radius: var(--errea-radius);
+  box-shadow: var(--errea-shadow-sm);
+}
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out both;
+}
